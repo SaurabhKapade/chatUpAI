@@ -1,9 +1,16 @@
 from __future__ import annotations
+from functools import lru_cache
 from typing import Annotated
 
 from fastapi import Depends, HTTPException, Header
 
+from chatup.config.pool import create_pool
+from chatup.config.settings import get_settings
 
+
+@lru_cache
+def get_pool():
+    return create_pool(get_settings())
 
 def require_user_id(
     user_ID:str | None = Header(None,alias="user_ID")
