@@ -3,14 +3,16 @@ from functools import lru_cache
 from typing import Annotated
 
 from fastapi import Depends, HTTPException, Header
+from psycopg_pool import ConnectionPool
 
+from chatup.config import settings
 from chatup.config.pool import create_pool
 from chatup.config.settings import get_settings
 
 
 @lru_cache
 def get_pool():
-    return create_pool(get_settings())
+    return create_pool(settings.get_settings())
 
 def require_user_id(
     user_ID:str | None = Header(None,alias="user_ID")
@@ -27,3 +29,4 @@ def shutdown_runtime() -> None:
 
 
 UserDep = Annotated[str,Depends(require_user_id)]
+PoolDep = Annotated[ConnectionPool,Depends(get_pool)]

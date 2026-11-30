@@ -1,7 +1,7 @@
 from psycopg_pool import ConnectionPool
-from chatup.config import Settings, settings
+from chatup.config import settings
 
-def create_pool()-> ConnectionPool:
+def create_pool(settings:settings)-> ConnectionPool:
     return ConnectionPool(
         conninfo=settings.database_url,
         kwargs={"row_factory": settings.postgres_row_factory},

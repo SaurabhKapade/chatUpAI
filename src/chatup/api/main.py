@@ -4,7 +4,7 @@ from asyncio import threads
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from chatup.api.routers import auth, health, memory
+from chatup.api.routers import auth, health, memory, threads
 from chatup.api.routers import chat
 
 
