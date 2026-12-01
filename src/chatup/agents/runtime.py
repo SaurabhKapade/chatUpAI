@@ -4,7 +4,7 @@ from langchain_core.messages import BaseMessage
 from langgraph.graph.state import CompiledStateGraph, RunnableConfig
 from langgraph.checkpoint.postgres import PostgresSaver
 from chatup.agents.build import build_agent
-from chatup.agents.utils import extract_assistant_reply
+from chatup.agents.utils import checkpoint_messages_to_chat, extract_assistant_reply
 from chatup.config import Settings
 
 @dataclass
@@ -36,6 +36,12 @@ class appRuntime:
                 "user_id":user_id
             }
         }
+
+    def get_chat_history(self,user_id:str,thread_id:str)-> list[dict[str, str]]:
+        config = self._chat_config(user_id,thread_id)
+        snapshot = self.agent.get_state(config)
+        messages = (snapshot.values or {}).get("messages") or []
+        return checkpoint_messages_to_chat(messages)
 
 def create_app_runtime(settings: Settings) -> appRuntime:
     checkpointer_cm = PostgresSaver.from_conn_string(settings.database_url)
