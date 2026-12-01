@@ -20,7 +20,7 @@ class Settings(BaseSettings):
     postgres_pool_open: bool = True
 
     openai_api_key: str = ""
-    chat_model: str = "gpt-4o-mini"
+    chat_model: str = "openai/gpt-oss-120b"
     memory_model: str = "gpt-4o-mini"
 
     memory_debounce_seconds: float = 8.0

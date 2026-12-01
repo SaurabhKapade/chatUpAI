@@ -20,11 +20,11 @@ class appRuntime:
     def chat(self,user_id:str,thread_id:str,user_message:str)->tuple[str,list[BaseMessage]]:
         config = self._chat_config(user_id,thread_id)
         self.agent.invoke(
-            {"message":[{"role":"user","content":user_message}]},
+            {"messages":[{"role":"user","content":user_message}]},
             config = config
         )
         snapshot = self.agent.get_state(config)
-        messages = (snapshot.values or {}).get("messeges") or []
+        messages = (snapshot.values or {}).get("messages") or []
 
         return extract_assistant_reply(messages),messages
 

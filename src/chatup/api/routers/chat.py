@@ -30,5 +30,5 @@ def chat_in_thread(
         raise e
     except Exception as e:
         raise HTTPException(status_code=500,detail=str(e))
-    touch_thread(pool,user_id,thread_id)
-    return ChatResponse(thread_id=thread_id,message=reply)
+    touch_thread(pool,thread_id)
+    return ChatResponse(thread_id=thread_id,reply=reply)

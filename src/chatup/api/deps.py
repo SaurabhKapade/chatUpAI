@@ -12,15 +12,15 @@ from chatup.config.settings import get_settings
 
 
 @lru_cache
-def get_pool():
+def get_pool()->ConnectionPool:
     return create_pool(settings.get_settings())
 
 @lru_cache
-def get_app_runtime(pool:ConnectionPool)->appRuntime:
+def get_app_runtime()->appRuntime:
     return create_app_runtime(settings.get_settings())
 
 def require_user_id(
-    user_ID:str | None = Header(None,alias="user_ID")
+    user_ID:str | None = Header(None,alias="X-User-Id")
 )->str:
     if user_ID is None:
         raise HTTPException(status_code=404,detail="user_ID header is required")
